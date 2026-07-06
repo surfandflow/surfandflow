@@ -1,0 +1,307 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+import heroGroup from "../assets/images/hero-group.webp";
+import beach from "../assets/images/beach.webp";
+import surfAction1 from "../assets/images/surf-action-1.webp";
+import surfAction2 from "../assets/images/surf-action-2.webp";
+import room1 from "../assets/images/room-1.webp";
+import room2 from "../assets/images/room-2.webp";
+import bedSea from "../assets/images/bed-sea.webp";
+import food1 from "../assets/images/food-1.webp";
+import food2 from "../assets/images/food-2.webp";
+import food3 from "../assets/images/food-3.webp";
+import testimonialGreg from "../assets/images/testimonial-greg.webp";
+import testimonialBart from "../assets/images/testimonial-bart.webp";
+import testimonialJorge from "../assets/images/testimonial-jorge.jpg";
+
+const JOIN_URL = "https://forms.fillout.com/t/2bYq86ezDPus";
+
+const program = [
+  {
+    title: "5 Surf Lessons",
+    copy: "Small-group coaching in the water, matched to your level — from first pop-up to trimming down the line.",
+    image: surfAction1,
+  },
+  {
+    title: "5 Yoga Sessions",
+    copy: "Morning flows to open the body before the water, slow evening stretches to close the day.",
+    image: surfAction2,
+  },
+  {
+    title: "3 Homemade Meals a Day",
+    copy: "Fresh, local, and made by hand — breakfast before the swell, dinner shared at one long table.",
+    image: food1,
+  },
+  {
+    title: "A Room to Come Back To",
+    copy: "Private or shared rooms, each with an ensuite bathroom, steps from the beach.",
+    image: room1,
+  },
+];
+
+const testimonials = [
+  {
+    quote:
+      "Surf and Flow was incredible — great people, peaceful nights, perfect program, stunning terrace, nearby beach, cliffs, and bars. Truly awesome.",
+    name: "Greg",
+    image: testimonialGreg,
+  },
+  {
+    quote:
+      "It was absolutely amazing — wonderful people, tranquil evenings, an ideal surf spot, a breathtaking terrace and pool, and easy access to the beach, cliffs, and cozy cafés. A life-changing experience.",
+    name: "Jorge",
+    image: testimonialJorge,
+  },
+  {
+    quote:
+      "I left feeling renewed, with unforgettable friendships and cherished memories. Highly recommended for anyone open to life's possibilities.",
+    name: "Bart",
+    image: testimonialBart,
+  },
+];
+
+const dates = [
+  { range: "11 – 17 April", note: "Spring session" },
+  { range: "18 – 25 April", note: "Spring session" },
+];
+---
+
+<Layout>
+  <Header />
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-teal pt-36 pb-16 md:pt-44 md:pb-24">
+    <div class="mx-auto grid max-w-content gap-12 px-6 md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-16 md:px-10">
+      <div>
+        <p class="text-sm font-medium tracking-[0.2em] text-cream/70 uppercase">
+          West Coast, Portugal
+        </p>
+        <h1 class="mt-5 font-display text-5xl leading-[1.05] text-cream md:text-7xl">
+          Catch waves.<br />Find peace.
+        </h1>
+        <p class="mt-6 max-w-md text-base leading-relaxed text-cream/80 md:text-lg">
+          Seven days of surfing, yoga, and homemade meals on Portugal's
+          west coast — a small, unhurried retreat built around the ocean's rhythm.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-4">
+          <a
+            href={JOIN_URL}
+            class="rounded-full bg-clay px-7 py-3.5 text-sm font-semibold text-cream transition-colors hover:bg-clay-dark"
+          >
+            Join the Retreat
+          </a>
+          <a
+            href="#program"
+            class="rounded-full border border-cream/30 px-7 py-3.5 text-sm font-semibold text-cream transition-colors hover:border-cream/60"
+          >
+            See the Program
+          </a>
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-sm md:max-w-none">
+        <Image
+          src={heroGroup}
+          alt="Guests relaxing together on the terrace at Surf & Flow"
+          class="aspect-[4/5] w-full rounded-[2rem] object-cover md:aspect-[3/4]"
+          widths={[350, 500, 700]}
+          sizes="(min-width: 768px) 40vw, 85vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="absolute -bottom-6 -left-6 hidden rounded-2xl bg-cream px-5 py-4 shadow-lg md:block">
+          <p class="font-display text-lg text-ink">7 days</p>
+          <p class="text-xs text-ink-soft">Surf · Yoga · Ocean</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy -->
+  <section class="px-6 py-24 md:px-10 md:py-32">
+    <div class="mx-auto max-w-content">
+      <p class="text-sm font-medium tracking-[0.2em] text-clay uppercase">Our Approach</p>
+      <h2 class="mt-5 max-w-2xl font-display text-3xl leading-snug text-ink md:text-4xl">
+        We pair the thrill of surfing with the calm of yoga — letting
+        nature set the pace instead of a schedule.
+      </h2>
+      <p class="mt-6 max-w-xl text-base leading-relaxed text-ink-soft">
+        No two days look alike, but every one follows the same rhythm:
+        ocean in the morning, stillness in the evening, and good food in
+        between. It's less an itinerary than a reset.
+      </p>
+    </div>
+  </section>
+
+  <!-- Upcoming dates -->
+  <section class="border-y border-sand-dark bg-sand px-6 py-14 md:px-10">
+    <div class="mx-auto flex max-w-content flex-col gap-8 md:flex-row md:items-center md:justify-between">
+      <div>
+        <p class="text-sm font-medium tracking-[0.2em] text-clay uppercase">Coming Up</p>
+        <h3 class="mt-3 font-display text-2xl text-ink">Santa Bárbara, West Coast Portugal</h3>
+      </div>
+      <div class="flex flex-wrap gap-4">
+        {dates.map((d) => (
+          <div class="rounded-2xl bg-cream px-6 py-4 shadow-sm">
+            <p class="font-display text-lg text-ink">{d.range}</p>
+            <p class="text-xs text-ink-soft">{d.note}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Program -->
+  <section id="program" class="px-6 py-24 md:px-10 md:py-32">
+    <div class="mx-auto max-w-content">
+      <p class="text-sm font-medium tracking-[0.2em] text-clay uppercase">The Program</p>
+      <h2 class="mt-5 max-w-xl font-display text-3xl leading-snug text-ink md:text-4xl">
+        Seven days. Everything included.
+      </h2>
+
+      <div class="mt-14 grid gap-8 sm:grid-cols-2">
+        {program.map((item) => (
+          <div class="overflow-hidden rounded-3xl bg-sand">
+            <Image
+              src={item.image}
+              alt={item.title}
+              class="h-64 w-full object-cover"
+              widths={[400, 640, 800]}
+              sizes="(min-width: 768px) 40vw, 100vw"
+            />
+            <div class="p-7">
+              <h3 class="font-display text-xl text-ink">{item.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-ink-soft">{item.copy}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- The Retreat -->
+  <section id="retreat" class="bg-teal px-6 py-24 text-cream md:px-10 md:py-32">
+    <div class="mx-auto grid max-w-content gap-14 md:grid-cols-2 md:items-center">
+      <div>
+        <p class="text-sm font-medium tracking-[0.2em] text-clay-light uppercase">The Retreat</p>
+        <h2 class="mt-5 font-display text-3xl leading-snug md:text-4xl">
+          A handpicked community, not a resort.
+        </h2>
+        <p class="mt-6 max-w-md text-base leading-relaxed text-cream/75">
+          Surf coaches, yoga teachers, and a chef who all live this
+          rhythm daily — not brought in for the week. Beyond surf and
+          yoga, expect pilates, sound healing, and quiet time to
+          actually switch off.
+        </p>
+        <ul class="mt-8 space-y-3 text-sm text-cream/85">
+          <li class="flex items-start gap-3">
+            <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-clay-light"></span>
+            Private or shared rooms with ensuite bathrooms
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-clay-light"></span>
+            Ocean-facing terrace, minutes from the beach
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-clay-light"></span>
+            Small groups — built for connection, not crowds
+          </li>
+        </ul>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <Image
+          src={room2}
+          alt="Ensuite room at the Surf & Flow retreat"
+          class="col-span-2 h-56 w-full rounded-3xl object-cover"
+          widths={[500, 800]}
+          sizes="(min-width: 768px) 40vw, 90vw"
+        />
+        <Image
+          src={bedSea}
+          alt="Ocean view from a retreat bedroom"
+          class="h-40 w-full rounded-3xl object-cover"
+          widths={[300, 500]}
+          sizes="(min-width: 768px) 20vw, 45vw"
+        />
+        <Image
+          src={beach}
+          alt="Beach near the retreat on Portugal's west coast"
+          class="h-40 w-full rounded-3xl object-cover"
+          widths={[300, 500]}
+          sizes="(min-width: 768px) 20vw, 45vw"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Food strip -->
+  <section class="px-6 py-24 md:px-10 md:py-28">
+    <div class="mx-auto max-w-content">
+      <p class="text-sm font-medium tracking-[0.2em] text-clay uppercase">Around the Table</p>
+      <h2 class="mt-5 max-w-lg font-display text-3xl leading-snug text-ink md:text-4xl">
+        Nourishing, homemade, made to be shared.
+      </h2>
+      <div class="mt-12 grid grid-cols-3 gap-4">
+        <Image src={food1} alt="Homemade meal prepared for guests" class="h-48 w-full rounded-2xl object-cover md:h-72" widths={[300, 500]} sizes="33vw" />
+        <Image src={food2} alt="Fresh, local ingredients used at the retreat" class="h-48 w-full rounded-2xl object-cover md:h-72" widths={[300, 500]} sizes="33vw" />
+        <Image src={food3} alt="Shared dinner table at Surf & Flow" class="h-48 w-full rounded-2xl object-cover md:h-72" widths={[300, 500]} sizes="33vw" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="stories" class="border-t border-sand-dark bg-sand px-6 py-24 md:px-10 md:py-32">
+    <div class="mx-auto max-w-content">
+      <p class="text-sm font-medium tracking-[0.2em] text-clay uppercase">Stories</p>
+      <h2 class="mt-5 max-w-xl font-display text-3xl leading-snug text-ink md:text-4xl">
+        What people carry home with them.
+      </h2>
+
+      <div class="mt-14 grid gap-8 md:grid-cols-3">
+        {testimonials.map((t) => (
+          <figure class="flex h-full flex-col justify-between rounded-3xl bg-cream p-8">
+            <blockquote class="font-display text-lg leading-snug text-ink">
+              “{t.quote}”
+            </blockquote>
+            <figcaption class="mt-8 flex items-center gap-3">
+              <Image
+                src={t.image}
+                alt={`Portrait of ${t.name}`}
+                class="h-11 w-11 rounded-full object-cover"
+                widths={[100]}
+              />
+              <span class="text-sm font-medium text-ink-soft">{t.name}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section id="contact" class="px-6 py-24 md:px-10 md:py-32">
+    <div class="mx-auto flex max-w-content flex-col items-start gap-8 rounded-[2rem] bg-teal px-8 py-16 text-cream md:flex-row md:items-center md:justify-between md:px-16">
+      <div>
+        <h2 class="max-w-md font-display text-3xl leading-snug md:text-4xl">
+          Your week by the ocean starts with one message.
+        </h2>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-cream/75">
+          Tell us a little about you and we'll get back with dates,
+          pricing, and everything else you need to know.
+        </p>
+      </div>
+      <a
+        href={JOIN_URL}
+        class="shrink-0 rounded-full bg-clay px-8 py-4 text-sm font-semibold text-cream transition-colors hover:bg-clay-dark"
+      >
+        Join the Retreat
+      </a>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

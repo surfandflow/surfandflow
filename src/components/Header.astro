@@ -1,0 +1,62 @@
+---
+const JOIN_URL = "https://forms.fillout.com/t/2bYq86ezDPus";
+
+const links = [
+  { href: "#program", label: "Program" },
+  { href: "#retreat", label: "The Retreat" },
+  { href: "#stories", label: "Stories" },
+  { href: "#contact", label: "Contact" },
+];
+---
+
+<header class="absolute inset-x-0 top-0 z-50">
+  <input type="checkbox" id="nav-toggle" class="peer hidden" />
+
+  <div class="mx-auto flex max-w-content items-center justify-between px-6 py-6 md:px-10">
+    <a href="/" class="font-display text-xl text-cream">Surf &amp; Flow</a>
+
+    <nav class="hidden items-center gap-9 md:flex">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class="text-sm font-medium text-cream/85 transition-colors hover:text-cream"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <a
+      href={JOIN_URL}
+      class="hidden rounded-full bg-clay px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-clay-dark md:inline-flex"
+    >
+      Join the Retreat
+    </a>
+
+    <label
+      for="nav-toggle"
+      aria-label="Toggle menu"
+      class="grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-cream/10 text-cream md:hidden"
+    >
+      <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </label>
+  </div>
+
+  <div class="fixed inset-0 z-40 hidden flex-col bg-teal px-8 py-24 peer-checked:flex md:hidden">
+    <nav class="flex flex-col items-center gap-8">
+      {links.map((link) => (
+        <a href={link.href} class="font-display text-2xl text-cream">
+          {link.label}
+        </a>
+      ))}
+      <a
+        href={JOIN_URL}
+        class="mt-4 rounded-full bg-clay px-6 py-3 text-sm font-semibold text-cream"
+      >
+        Join the Retreat
+      </a>
+    </nav>
+  </div>
+</header>
