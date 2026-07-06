@@ -9,54 +9,44 @@ const links = [
 ];
 ---
 
-<header class="absolute inset-x-0 top-0 z-50">
-  <input type="checkbox" id="nav-toggle" class="peer hidden" />
+<input type="checkbox" id="nav-toggle" class="peer hidden" />
 
-  <div class="mx-auto flex max-w-content items-center justify-between px-6 py-6 md:px-10">
-    <a href="/" class="font-display text-xl text-cream">Surf &amp; Flow</a>
+<div class="absolute inset-x-0 top-0 z-40 flex items-start justify-between p-6 md:p-10">
+  <a href="/" class="font-display text-3xl tracking-wide text-cream md:text-4xl">
+    Surf &amp; Flow
+  </a>
+  <p class="hidden max-w-[14rem] text-right text-xs leading-relaxed text-cream/70 md:block">
+    A 7-day surf &amp; yoga retreat on Portugal&rsquo;s west coast.
+  </p>
+</div>
 
-    <nav class="hidden items-center gap-9 md:flex">
-      {links.map((link) => (
-        <a
-          href={link.href}
-          class="text-sm font-medium text-cream/85 transition-colors hover:text-cream"
-        >
-          {link.label}
-        </a>
-      ))}
-    </nav>
+<label
+  for="nav-toggle"
+  class="fixed bottom-6 left-6 z-50 flex cursor-pointer select-none items-stretch text-sm font-semibold uppercase tracking-wide"
+>
+  <span class="flex h-11 w-11 items-center justify-center bg-ink text-cream">
+    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </svg>
+  </span>
+  <span class="flex items-center bg-cream px-5 text-ink">Menu</span>
+</label>
 
-    <a
-      href={JOIN_URL}
-      class="hidden rounded-full bg-clay px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-clay-dark md:inline-flex"
-    >
-      Join the Retreat
-    </a>
-
-    <label
-      for="nav-toggle"
-      aria-label="Toggle menu"
-      class="grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-cream/10 text-cream md:hidden"
-    >
-      <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-        <path d="M4 7h16M4 12h16M4 17h16" />
-      </svg>
-    </label>
-  </div>
-
-  <div class="fixed inset-0 z-40 hidden flex-col bg-teal px-8 py-24 peer-checked:flex md:hidden">
-    <nav class="flex flex-col items-center gap-8">
-      {links.map((link) => (
-        <a href={link.href} class="font-display text-2xl text-cream">
-          {link.label}
-        </a>
-      ))}
+<div class="fixed inset-0 z-40 hidden flex-col justify-between bg-ink px-6 py-24 peer-checked:flex md:px-16">
+  <nav class="flex flex-1 flex-col justify-center gap-2">
+    {links.map((link) => (
       <a
-        href={JOIN_URL}
-        class="mt-4 rounded-full bg-clay px-6 py-3 text-sm font-semibold text-cream"
+        href={link.href}
+        class="font-display text-5xl leading-none text-cream transition-colors hover:text-clay md:text-8xl"
       >
-        Join the Retreat
+        {link.label}
       </a>
-    </nav>
+    ))}
+  </nav>
+  <div class="flex flex-col gap-4 text-cream/60 md:flex-row md:items-center md:justify-between">
+    <a href={JOIN_URL} class="font-display text-2xl text-clay">Join the Retreat →</a>
+    <p class="text-xs uppercase tracking-wide">
+      Rua da Bica 10, Santa Bárbara, Portugal
+    </p>
   </div>
-</header>
+</div>

@@ -3,43 +3,41 @@ const JOIN_URL = "https://forms.fillout.com/t/2bYq86ezDPus";
 const year = new Date().getFullYear();
 ---
 
-<footer class="bg-teal px-6 py-16 text-cream md:px-10">
-  <div class="mx-auto grid max-w-content gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
-    <div>
-      <p class="font-display text-2xl">Surf &amp; Flow</p>
-      <p class="mt-4 max-w-sm text-sm leading-relaxed text-cream/70">
-        A small surf and yoga retreat on the west coast of Portugal.
-        Ocean mornings, quiet evenings, and a handful of people worth
-        remembering.
-      </p>
+<footer class="bg-ink px-6 pb-8 pt-20 text-cream md:px-10">
+  <div class="mx-auto max-w-content">
+    <p class="font-display text-[18vw] leading-[0.85] tracking-tight md:text-[11rem]">
+      Surf &amp; Flow
+    </p>
+
+    <div class="mt-10 grid gap-10 border-t border-cream/15 pt-8 md:grid-cols-3">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-cream/50">Explore</p>
+        <nav class="mt-4 flex flex-col gap-2 text-sm">
+          <a href="#program" class="hover:text-clay">Program</a>
+          <a href="#retreat" class="hover:text-clay">The Retreat</a>
+          <a href="#stories" class="hover:text-clay">Stories</a>
+          <a href="#contact" class="hover:text-clay">Contact</a>
+        </nav>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-cream/50">Find Us</p>
+        <p class="mt-4 text-sm leading-relaxed text-cream/80">
+          Rua da Bica 10<br />
+          2530-731 Santa Bárbara, Portugal
+        </p>
+      </div>
+
+      <div class="md:text-right">
+        <a
+          href={JOIN_URL}
+          class="inline-flex bg-clay px-6 py-3 text-sm font-semibold uppercase tracking-wide text-cream transition-colors hover:bg-clay-dark"
+        >
+          Join the Retreat
+        </a>
+      </div>
     </div>
 
-    <div>
-      <p class="text-sm font-semibold uppercase tracking-wide text-cream/50">Explore</p>
-      <nav class="mt-4 flex flex-col gap-3 text-sm text-cream/80">
-        <a href="#program" class="hover:text-cream">Program</a>
-        <a href="#retreat" class="hover:text-cream">The Retreat</a>
-        <a href="#stories" class="hover:text-cream">Stories</a>
-        <a href="#contact" class="hover:text-cream">Contact</a>
-      </nav>
-    </div>
-
-    <div>
-      <p class="text-sm font-semibold uppercase tracking-wide text-cream/50">Find Us</p>
-      <p class="mt-4 text-sm leading-relaxed text-cream/80">
-        Rua da Bica 10<br />
-        2530-731 Santa Bárbara, Portugal
-      </p>
-      <a
-        href={JOIN_URL}
-        class="mt-5 inline-flex rounded-full bg-clay px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-clay-dark"
-      >
-        Join the Retreat
-      </a>
-    </div>
-  </div>
-
-  <div class="mx-auto mt-14 max-w-content border-t border-cream/15 pt-6 text-xs text-cream/50">
-    © {year} Surf &amp; Flow
+    <p class="mt-10 text-xs text-cream/40">© {year} Surf &amp; Flow</p>
   </div>
 </footer>

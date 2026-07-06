@@ -1,21 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #1c2420;
-  --color-ink-soft: #445048;
-  --color-cream: #f7f2e7;
-  --color-sand: #ece2cd;
-  --color-sand-dark: #ddccab;
-  --color-clay: #bc5a35;
-  --color-clay-dark: #9a4526;
-  --color-clay-light: #e0925f;
-  --color-teal: #223c3a;
-  --color-teal-light: #4f7c74;
+  --color-ink: #12140f;
+  --color-ink-soft: #8a8f83;
+  --color-cream: #f5f2e9;
+  --color-cream-dim: #cfcabb;
+  --color-clay: #c1522e;
+  --color-clay-dark: #9c3f22;
 
-  --font-display: "Fraunces Variable", "Fraunces", serif;
+  --font-display: "Bebas Neue", "Arial Narrow", sans-serif;
   --font-sans: "Inter Variable", "Inter", sans-serif;
 
-  --container-content: 72rem;
+  --container-content: 84rem;
+
+  --radius-none: 0px;
 }
 
 html {
@@ -31,11 +29,17 @@ body {
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
 }
 
 ::selection {
   background-color: var(--color-clay);
   color: var(--color-cream);
+}
+
+.tab-vertical {
+  writing-mode: vertical-rl;
 }
