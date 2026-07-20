@@ -3,25 +3,31 @@ const JOIN_URL = "https://forms.fillout.com/t/2bYq86ezDPus";
 const year = new Date().getFullYear();
 ---
 
-<footer class="bg-ink px-6 pb-8 pt-20 text-cream md:px-10">
-  <div class="mx-auto max-w-content">
-    <p class="font-display text-[18vw] leading-[0.85] tracking-tight md:text-[11rem]">
-      Surf &amp; Flow
-    </p>
+<footer class="relative overflow-hidden bg-ink px-6 pb-8 pt-16 text-cream md:px-10">
+  <div class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-teal/20 blur-2xl"></div>
+  <div class="pointer-events-none absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-mist/20 blur-2xl"></div>
+
+  <div class="relative mx-auto max-w-content">
+    <div class="flex items-center gap-4">
+      <img src="/icon.svg" alt="" class="h-14 w-14 md:h-20 md:w-20" />
+      <p class="font-script text-[14vw] leading-none tracking-tight md:text-[8rem]">
+        Surf and Flow
+      </p>
+    </div>
 
     <div class="mt-10 grid gap-10 border-t border-cream/15 pt-8 md:grid-cols-3">
       <div>
-        <p class="text-xs font-semibold uppercase tracking-widest text-cream/50">Explore</p>
+        <p class="text-xs font-semibold uppercase tracking-widest text-teal">Explore</p>
         <nav class="mt-4 flex flex-col gap-2 text-sm">
-          <a href="#program" class="hover:text-clay">Program</a>
-          <a href="#retreat" class="hover:text-clay">The Retreat</a>
-          <a href="#stories" class="hover:text-clay">Stories</a>
-          <a href="#contact" class="hover:text-clay">Contact</a>
+          <a href="#program" class="hover:text-mist">Program</a>
+          <a href="#retreat" class="hover:text-mist">The Retreat</a>
+          <a href="#stories" class="hover:text-mist">Stories</a>
+          <a href="#contact" class="hover:text-mist">Contact</a>
         </nav>
       </div>
 
       <div>
-        <p class="text-xs font-semibold uppercase tracking-widest text-cream/50">Find Us</p>
+        <p class="text-xs font-semibold uppercase tracking-widest text-teal">Find Us</p>
         <p class="mt-4 text-sm leading-relaxed text-cream/80">
           Rua da Bica 10<br />
           2530-731 Santa Bárbara, Portugal
@@ -31,7 +37,7 @@ const year = new Date().getFullYear();
       <div class="md:text-right">
         <a
           href={JOIN_URL}
-          class="inline-flex bg-clay px-6 py-3 text-sm font-semibold uppercase tracking-wide text-cream transition-colors hover:bg-clay-dark"
+          class="wiggle inline-flex rounded-full bg-gradient-tide px-6 py-3 text-sm font-semibold uppercase tracking-wide text-ink shadow-lg transition-colors"
         >
           Join the Retreat
         </a>

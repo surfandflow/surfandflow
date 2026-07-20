@@ -86,19 +86,22 @@ const dates = [
       loading="eager"
       fetchpriority="high"
     />
-    <div class="absolute inset-0 bg-ink/70"></div>
-    <div class="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/40"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-ink/50"></div>
+    <div class="pointer-events-none absolute -left-20 top-20 h-64 w-64 rounded-full bg-teal/30 blur-3xl"></div>
+    <div class="pointer-events-none absolute -right-16 bottom-10 h-72 w-72 rounded-full bg-mist/30 blur-3xl"></div>
 
     <div class="relative px-6 text-center">
-      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-cream/70">
+      <p class="inline-flex items-center gap-2 rounded-full bg-cream/90 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-ink shadow">
+        <img src="/icon.svg" alt="" class="h-4 w-4" />
         West Coast, Portugal
       </p>
-      <h1 class="mt-4 font-display text-[19vw] leading-[0.85] text-cream sm:text-[16vw] md:text-[11rem]">
-        Catch Waves<br />Find Peace
+      <h1 class="mt-6 font-display text-[19vw] leading-[0.85] text-cream sm:text-[16vw] md:text-[11rem]">
+        Catch Waves<br />
+        <span class="font-script text-mist text-[16vw] sm:text-[13vw] md:text-[8rem]">Find Peace</span>
       </h1>
       <a
         href={JOIN_URL}
-        class="mt-8 inline-flex bg-clay px-8 py-4 text-sm font-semibold uppercase tracking-wide text-cream transition-colors hover:bg-clay-dark"
+        class="wiggle mt-10 inline-flex rounded-full bg-gradient-tide px-8 py-4 text-sm font-semibold uppercase tracking-wide text-ink shadow-xl transition-colors"
       >
         Join the Retreat
       </a>
@@ -106,11 +109,13 @@ const dates = [
   </section>
 
   <!-- Philosophy -->
-  <section class="border-b border-ink/10 px-6 py-20 md:px-10 md:py-28">
+  <section class="relative overflow-hidden px-6 py-20 md:px-10 md:py-28">
+    <div class="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-teal/15 blur-2xl"></div>
     <div class="mx-auto max-w-content">
-      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-clay">Our Approach</p>
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-mist-dark">Our Approach</p>
       <h2 class="mt-6 max-w-4xl font-display text-4xl leading-[0.95] text-ink sm:text-6xl md:text-7xl">
-        We pair the thrill of surfing with the calm of yoga
+        We pair the thrill of surfing<br />
+        with the <span class="font-script text-teal-dark text-[1.1em]">calm of yoga</span>
       </h2>
       <p class="mt-8 max-w-lg text-base leading-relaxed text-ink/70">
         No two days look alike, but every one follows the same rhythm:
@@ -121,17 +126,18 @@ const dates = [
   </section>
 
   <!-- Upcoming dates -->
-  <section class="border-b border-ink/10 bg-ink px-6 py-14 text-cream md:px-10">
+  <section class="relative overflow-hidden bg-teal px-6 py-14 text-ink md:px-10">
+    <div class="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-cream/20"></div>
     <div class="mx-auto flex max-w-content flex-col gap-8 md:flex-row md:items-center md:justify-between">
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-clay">Coming Up</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-ink/60">Coming Up</p>
         <h3 class="mt-3 font-display text-3xl md:text-4xl">Santa Bárbara, West Coast</h3>
       </div>
       <div class="flex flex-wrap gap-3">
         {dates.map((d) => (
-          <div class="border border-cream/25 px-6 py-4">
-            <p class="font-display text-xl">{d.range}</p>
-            <p class="text-xs uppercase tracking-wide text-cream/50">{d.note}</p>
+          <div class="wiggle rounded-2xl bg-cream px-6 py-4 shadow-md">
+            <p class="font-display text-xl text-ink">{d.range}</p>
+            <p class="text-xs uppercase tracking-wide text-mist-dark">{d.note}</p>
           </div>
         ))}
       </div>
@@ -141,14 +147,14 @@ const dates = [
   <!-- Program -->
   <section id="program" class="px-6 py-20 md:px-10 md:py-28">
     <div class="mx-auto max-w-content">
-      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-clay">The Program</p>
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-mist-dark">The Program</p>
       <h2 class="mt-6 font-display text-4xl text-ink sm:text-6xl md:text-7xl">
-        Seven Days. Everything Included.
+        Seven Days. <span class="font-script text-mist-dark text-[1.1em]">Everything Included.</span>
       </h2>
 
-      <div class="mt-14 grid gap-px bg-ink/10 sm:grid-cols-2">
+      <div class="mt-14 grid gap-6 sm:grid-cols-2">
         {program.map((item) => (
-          <div class="group relative aspect-square overflow-hidden bg-ink">
+          <div class="wiggle group relative aspect-square overflow-hidden rounded-3xl bg-ink shadow-lg">
             <Image
               src={item.image}
               alt={item.title}
@@ -168,44 +174,54 @@ const dates = [
   </section>
 
   <!-- The Retreat -->
-  <section id="retreat" class="bg-ink px-6 py-20 text-cream md:px-10 md:py-28">
+  <section id="retreat" class="relative overflow-hidden bg-cream-dim px-6 py-20 md:px-10 md:py-28">
+    <div class="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-mist/10 blur-2xl"></div>
     <div class="mx-auto grid max-w-content gap-14 md:grid-cols-2 md:items-center">
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-clay">The Retreat</p>
-        <h2 class="mt-6 font-display text-4xl sm:text-6xl md:text-7xl">
-          A Community, Not a Resort
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-mist-dark">The Retreat</p>
+        <h2 class="mt-6 font-display text-4xl text-ink sm:text-6xl md:text-7xl">
+          A Community, <span class="font-script text-teal-dark text-[1.1em]">Not a Resort</span>
         </h2>
-        <p class="mt-8 max-w-md text-base leading-relaxed text-cream/70">
+        <p class="mt-8 max-w-md text-base leading-relaxed text-ink/70">
           Surf coaches, yoga teachers, and a chef who all live this
           rhythm daily — not brought in for the week. Beyond surf and
           yoga, expect pilates, sound healing, and quiet time to
           actually switch off.
         </p>
-        <ul class="mt-8 space-y-3 text-sm uppercase tracking-wide text-cream/85">
-          <li class="border-t border-cream/15 py-3">Private or shared rooms, ensuite bathrooms</li>
-          <li class="border-t border-cream/15 py-3">Ocean-facing terrace, minutes from the beach</li>
-          <li class="border-t border-b border-cream/15 py-3">Small groups — built for connection</li>
+        <ul class="mt-8 space-y-3 text-sm uppercase tracking-wide text-ink/85">
+          <li class="flex items-center gap-3 rounded-2xl bg-cream px-5 py-3 shadow-sm">
+            <span class="h-2 w-2 rounded-full bg-mist-dark"></span>
+            Private or shared rooms, ensuite bathrooms
+          </li>
+          <li class="flex items-center gap-3 rounded-2xl bg-cream px-5 py-3 shadow-sm">
+            <span class="h-2 w-2 rounded-full bg-teal-dark"></span>
+            Ocean-facing terrace, minutes from the beach
+          </li>
+          <li class="flex items-center gap-3 rounded-2xl bg-cream px-5 py-3 shadow-sm">
+            <span class="h-2 w-2 rounded-full bg-sun"></span>
+            Small groups — built for connection
+          </li>
         </ul>
       </div>
-      <div class="grid grid-cols-2 gap-px bg-cream/10">
+      <div class="grid grid-cols-2 gap-4">
         <Image
           src={room2}
           alt="Ensuite room at the Surf & Flow retreat"
-          class="col-span-2 aspect-video w-full object-cover"
+          class="col-span-2 aspect-video w-full rounded-3xl object-cover shadow-lg"
           widths={[500, 800]}
           sizes="(min-width: 768px) 40vw, 90vw"
         />
         <Image
           src={bedSea}
           alt="Ocean view from a retreat bedroom"
-          class="aspect-square w-full object-cover"
+          class="aspect-square w-full rounded-3xl object-cover shadow-lg"
           widths={[300, 500]}
           sizes="(min-width: 768px) 20vw, 45vw"
         />
         <Image
           src={beach}
           alt="Beach near the retreat on Portugal's west coast"
-          class="aspect-square w-full object-cover"
+          class="aspect-square w-full rounded-3xl object-cover shadow-lg"
           widths={[300, 500]}
           sizes="(min-width: 768px) 20vw, 45vw"
         />
@@ -216,29 +232,31 @@ const dates = [
   <!-- Food strip -->
   <section class="px-6 py-20 md:px-10 md:py-28">
     <div class="mx-auto max-w-content">
-      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-clay">Around the Table</p>
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-mist-dark">Around the Table</p>
       <h2 class="mt-6 font-display text-4xl text-ink sm:text-6xl md:text-7xl">
-        Nourishing. Homemade. Shared.
+        Nourishing. Homemade. <span class="font-script text-mist-dark text-[1.1em]">Shared.</span>
       </h2>
-      <div class="mt-12 grid grid-cols-3 gap-px bg-ink/10">
-        <Image src={food1} alt="Homemade meal prepared for guests" class="aspect-square w-full object-cover" widths={[300, 500]} sizes="33vw" />
-        <Image src={food2} alt="Fresh, local ingredients used at the retreat" class="aspect-square w-full object-cover" widths={[300, 500]} sizes="33vw" />
-        <Image src={food3} alt="Shared dinner table at Surf & Flow" class="aspect-square w-full object-cover" widths={[300, 500]} sizes="33vw" />
+      <div class="mt-12 grid grid-cols-3 gap-4">
+        <Image src={food1} alt="Homemade meal prepared for guests" class="aspect-square w-full rounded-3xl object-cover shadow-md" widths={[300, 500]} sizes="33vw" />
+        <Image src={food2} alt="Fresh, local ingredients used at the retreat" class="aspect-square w-full rounded-3xl object-cover shadow-md" widths={[300, 500]} sizes="33vw" />
+        <Image src={food3} alt="Shared dinner table at Surf & Flow" class="aspect-square w-full rounded-3xl object-cover shadow-md" widths={[300, 500]} sizes="33vw" />
       </div>
     </div>
   </section>
 
   <!-- Testimonials -->
-  <section id="stories" class="border-y border-ink/10 bg-ink px-6 py-20 text-cream md:px-10 md:py-28">
-    <div class="mx-auto max-w-content">
-      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-clay">Stories</p>
+  <section id="stories" class="relative overflow-hidden bg-ink px-6 py-20 text-cream md:px-10 md:py-28">
+    <div class="pointer-events-none absolute -right-20 top-0 h-64 w-64 rounded-full bg-teal/20 blur-2xl"></div>
+    <div class="pointer-events-none absolute -bottom-16 left-10 h-56 w-56 rounded-full bg-mist/20 blur-2xl"></div>
+    <div class="relative mx-auto max-w-content">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-teal">Stories</p>
       <h2 class="mt-6 font-display text-4xl sm:text-6xl md:text-7xl">
-        What People Carry Home
+        What People <span class="font-script text-mist text-[1.1em]">Carry Home</span>
       </h2>
 
-      <div class="mt-14 grid gap-px bg-cream/10 md:grid-cols-3">
+      <div class="mt-14 grid gap-6 md:grid-cols-3">
         {testimonials.map((t) => (
-          <figure class="flex h-full flex-col justify-between bg-ink p-8">
+          <figure class="flex h-full flex-col justify-between rounded-3xl bg-ink/60 p-8 ring-1 ring-cream/10">
             <blockquote class="text-base leading-relaxed text-cream/90">
               &ldquo;{t.quote}&rdquo;
             </blockquote>
@@ -246,10 +264,10 @@ const dates = [
               <Image
                 src={t.image}
                 alt={`Portrait of ${t.name}`}
-                class="h-10 w-10 object-cover grayscale"
+                class="h-10 w-10 rounded-full object-cover ring-2 ring-teal"
                 widths={[100]}
               />
-              <span class="font-display text-lg tracking-wide">{t.name}</span>
+              <span class="font-script text-2xl tracking-wide text-teal">{t.name}</span>
             </figcaption>
           </figure>
         ))}
@@ -258,14 +276,15 @@ const dates = [
   </section>
 
   <!-- Final CTA -->
-  <section id="contact" class="px-6 py-24 text-center md:px-10 md:py-32">
-    <p class="text-xs font-semibold uppercase tracking-[0.3em] text-clay">Ready?</p>
+  <section id="contact" class="relative overflow-hidden px-6 py-24 text-center md:px-10 md:py-32">
+    <div class="pointer-events-none absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-sun/20 blur-3xl"></div>
+    <p class="text-xs font-semibold uppercase tracking-[0.3em] text-mist-dark">Ready?</p>
     <h2 class="mx-auto mt-6 max-w-3xl font-display text-5xl leading-[0.9] text-ink sm:text-7xl md:text-8xl">
-      Your Week by the Ocean Starts Here
+      Your Week by the <span class="font-script text-teal-dark text-[0.9em]">Ocean</span> Starts Here
     </h2>
     <a
       href={JOIN_URL}
-      class="mt-10 inline-flex bg-clay px-10 py-5 text-sm font-semibold uppercase tracking-wide text-cream transition-colors hover:bg-clay-dark"
+      class="wiggle mt-10 inline-flex rounded-full bg-gradient-tide px-10 py-5 text-sm font-semibold uppercase tracking-wide text-ink shadow-xl transition-colors"
     >
       Join the Retreat
     </a>

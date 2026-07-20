@@ -12,19 +12,20 @@ const links = [
 <input type="checkbox" id="nav-toggle" class="peer hidden" />
 
 <div class="absolute inset-x-0 top-0 z-40 flex items-start justify-between p-6 md:p-10">
-  <a href="/" class="font-display text-3xl tracking-wide text-cream md:text-4xl">
-    Surf &amp; Flow
+  <a href="/" class="flex items-center gap-3">
+    <img src="/icon.svg" alt="" class="h-10 w-10 drop-shadow md:h-12 md:w-12" />
+    <span class="font-script text-3xl text-cream md:text-4xl">Surf and Flow</span>
   </a>
-  <p class="hidden max-w-[14rem] text-right text-xs leading-relaxed text-cream/70 md:block">
+  <p class="hidden max-w-[14rem] rounded-2xl bg-ink/20 px-4 py-2 text-right text-xs leading-relaxed text-cream backdrop-blur-sm md:block">
     A 7-day surf &amp; yoga retreat on Portugal&rsquo;s west coast.
   </p>
 </div>
 
 <label
   for="nav-toggle"
-  class="fixed bottom-6 left-6 z-50 flex cursor-pointer select-none items-stretch text-sm font-semibold uppercase tracking-wide"
+  class="wiggle fixed bottom-6 left-6 z-50 flex cursor-pointer select-none items-stretch overflow-hidden rounded-full text-sm font-semibold uppercase tracking-wide shadow-lg"
 >
-  <span class="flex h-11 w-11 items-center justify-center bg-ink text-cream">
+  <span class="flex h-11 w-11 items-center justify-center bg-mist text-ink">
     <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
       <path d="M4 7h16M4 12h16M4 17h16" />
     </svg>
@@ -32,19 +33,21 @@ const links = [
   <span class="flex items-center bg-cream px-5 text-ink">Menu</span>
 </label>
 
-<div class="fixed inset-0 z-40 hidden flex-col justify-between bg-ink px-6 py-24 peer-checked:flex md:px-16">
-  <nav class="flex flex-1 flex-col justify-center gap-2">
+<div class="fixed inset-0 z-40 hidden flex-col justify-between overflow-hidden bg-teal px-6 py-24 peer-checked:flex md:px-16">
+  <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-mist/30 blur-2xl"></div>
+  <div class="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-sun/40 blur-2xl"></div>
+  <nav class="relative flex flex-1 flex-col justify-center gap-2">
     {links.map((link) => (
       <a
         href={link.href}
-        class="font-display text-5xl leading-none text-cream transition-colors hover:text-clay md:text-8xl"
+        class="font-display text-5xl leading-none text-ink transition-colors hover:text-mist md:text-8xl"
       >
         {link.label}
       </a>
     ))}
   </nav>
-  <div class="flex flex-col gap-4 text-cream/60 md:flex-row md:items-center md:justify-between">
-    <a href={JOIN_URL} class="font-display text-2xl text-clay">Join the Retreat →</a>
+  <div class="relative flex flex-col gap-4 text-ink/70 md:flex-row md:items-center md:justify-between">
+    <a href={JOIN_URL} class="font-script text-3xl text-mist">Join the Retreat →</a>
     <p class="text-xs uppercase tracking-wide">
       Rua da Bica 10, Santa Bárbara, Portugal
     </p>

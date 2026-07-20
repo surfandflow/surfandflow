@@ -1,19 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #12140f;
-  --color-ink-soft: #8a8f83;
-  --color-cream: #f5f2e9;
-  --color-cream-dim: #cfcabb;
-  --color-clay: #c1522e;
-  --color-clay-dark: #9c3f22;
+  --color-ink: #252a34;
+  --color-ink-soft: #6b7280;
+  --color-cream: #fffaf0;
+  --color-cream-dim: #ffe8d6;
+  --color-teal: #08d9d6;
+  --color-teal-dark: #05a8a6;
+  --color-mist: #8fe0dd;
+  --color-mist-dark: #3fb8b3;
+  --color-maroon: #920025;
+  --color-sun: #ffc93c;
 
   --font-display: "Bebas Neue", "Arial Narrow", sans-serif;
+  --font-script: "Dancing Script", cursive;
   --font-sans: "Inter Variable", "Inter", sans-serif;
 
   --container-content: 84rem;
 
   --radius-none: 0px;
+  --radius-blob: 2rem;
 }
 
 html {
@@ -35,11 +41,34 @@ h1, h2, h3, h4 {
   line-height: 0.95;
 }
 
+.font-script {
+  font-family: var(--font-script);
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 700;
+}
+
 ::selection {
-  background-color: var(--color-clay);
+  background-color: var(--color-teal);
   color: var(--color-cream);
 }
 
 .tab-vertical {
   writing-mode: vertical-rl;
+}
+
+.wiggle {
+  transition: transform 0.2s ease;
+}
+
+.wiggle:hover {
+  transform: rotate(-2deg) scale(1.04);
+}
+
+.bg-gradient-tide {
+  background-image: linear-gradient(135deg, var(--color-teal), var(--color-mist));
+}
+
+.bg-gradient-tide:hover {
+  background-image: linear-gradient(135deg, var(--color-mist), var(--color-mist-dark));
 }
